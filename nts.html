@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NTS Vehicle Lookup</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: white;
+      overflow-x: hidden;
+      font-family: "Poppins", sans-serif;
+    }
+
+    /* Top link */
+    .top-link {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: #007bff;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .top-link:hover {
+      background: #0056b3;
+    }
+
+    /* Animated bubbles */
+    .bubbles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .bubble {
+      position: absolute;
+      bottom: -100px;
+      background: rgba(0, 123, 255, 0.2);
+      border-radius: 50%;
+      animation: rise 20s infinite ease-in;
+    }
+
+    @keyframes rise {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-1200px) scale(0.8);
+        opacity: 0;
+      }
+    }
+
+    h1 {
+      text-align: center;
+      color: red;
+      margin-top: 120px;
+      font-size: 2.5rem;
+    }
+
+    .lookup-box {
+      display: flex;
+      justify-content: center;
+      margin: 20px;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      width: 250px;
+      border: 2px solid #007bff;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-left: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    /* Popup Form */
+    .popup-form {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      border: 2px solid #007bff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      padding: 20px;
+      width: 90%;
+      max-width: 500px;
+      z-index: 10;
+    }
+
+    .popup-form h2 {
+      text-align: center;
+      color: #007bff;
+    }
+
+    .popup-form input[type="file"],
+    .popup-form textarea {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border: 1px solid #007bff;
+      border-radius: 5px;
+    }
+
+    .popup-form input[type="submit"] {
+      width: 100%;
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .popup-form input[type="submit"]:hover {
+      background: #0056b3;
+    }
+
+    .close-btn {
+      display: block;
+      text-align: right;
+      color: red;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      text-align: center;
+      background: blue;
+      color: white;
+      padding: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="top-link">Back to Home</a>
+
+  <div class="bubbles"></div>
+
+  <h1>Vehicle Lookup</h1>
+
+  <div class="lookup-box">
+    <input type="text" id="plateInput" placeholder="Enter Number Plate (e.g., KDA123B)" minlength="6" maxlength="8" required />
+    <button onclick="showForm()">Proceed</button>
+  </div>
+    
+   <br><br> 
+ <div class="lookup-box">
+  <button onclick="window.location.href='view_uploads.php'">View Uploads</button>
+</div>
+
+
+  <div id="popupForm" class="popup-form">
+    <span class="close-btn" onclick="closeForm()">X</span>
+    <h2 id="formHeader"></h2>
+    <form action="nts.php" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="plate_number" id="plateHidden" />
+      <label>Signal:</label>
+      <textarea name="sig" rows="5" placeholder="Enter signal..." required></textarea>
+      <label>Vehicle/Motorcycle Photo (PNG/JPG):</label>
+      <input type="file" name="vehicle_photo" accept=".png, .jpg, .jpeg" required />
+      <label>VT Photo (PNG/JPG):</label>
+      <input type="file" name="vt_photo" accept=".png, .jpg, .jpeg" required />
+      <input type="submit" value="Submit Data" />
+    </form>
+  </div>
+
+  <footer>© <span id="year"></span> All Rights Reserved </footer>
+
+  <script>
+    // Auto-update year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Generate animated bubbles
+    const bubbleContainer = document.querySelector(".bubbles");
+    for (let i = 0; i < 20; i++) {
+      const bubble = document.createElement("div");
+      const size = Math.random() * 60 + 20;
+      bubble.classList.add("bubble");
+      bubble.style.width = `${size}px`;
+      bubble.style.height = `${size}px`;
+      bubble.style.left = `${Math.random() * window.innerWidth}px`;
+      bubble.style.animationDuration = `${10 + Math.random() * 10}s`;
+      bubbleContainer.appendChild(bubble);
+    }
+
+    function showForm() {
+      const plate = document.getElementById("plateInput").value.trim();
+      if (plate.length < 6 || plate.length > 8) {
+        alert("Please enter a valid number plate (6–8 characters).");
+        return;
+      }
+      document.getElementById("formHeader").textContent = "Vehicle/Motorcycle: " + plate;
+      document.getElementById("plateHidden").value = plate;
+      document.getElementById("popupForm").style.display = "block";
+    }
+
+    function closeForm() {
+      document.getElementById("popupForm").style.display = "none";
+    }
+  </script>
+</body>
+</html>

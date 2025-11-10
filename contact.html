@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Me</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    body {
+        background-color: white;
+        overflow-x: hidden;
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Header Navigation */
+    header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(255,255,255,0.9);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        padding: 15px 50px;
+        z-index: 1000;
+        display: flex;
+        justify-content: flex-start;
+    }
+
+    header a {
+        text-decoration: none;
+        color: blue;
+        font-weight: 600;
+        font-size: 1.1em;
+        transition: 0.3s;
+    }
+
+    header a:hover {
+        color: darkblue;
+    }
+
+    /* Main Section */
+    main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 120px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        padding-bottom: 80px;
+    }
+
+    /* Animated Bubbles */
+    .bubble {
+        position: absolute;
+        bottom: -50px;
+        background: rgba(0, 123, 255, 0.2);
+        border-radius: 50%;
+        animation: rise 10s infinite ease-in;
+        z-index: 0;
+    }
+
+    @keyframes rise {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-800px) scale(1.5); opacity: 0; }
+    }
+
+    /* Contact Info */
+    .contact-info {
+        background: #f2f8ff;
+        border-radius: 15px;
+        padding: 20px 40px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        margin-bottom: 40px;
+        z-index: 2;
+        width: 90%;
+        max-width: 600px;
+    }
+
+    .contact-info h2 {
+        color: blue;
+        margin-bottom: 10px;
+    }
+
+    .contact-info p {
+        color: #333;
+        margin: 8px 0;
+        font-size: 1.05em;
+    }
+
+    /* Form Styling */
+    form {
+        background: #f9f9f9;
+        border-radius: 15px;
+        padding: 25px 40px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        z-index: 2;
+        width: 90%;
+        max-width: 600px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    form label {
+        align-self: flex-start;
+        color: #333;
+        font-weight: 500;
+        margin: 8px 0 5px;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        outline: none;
+        font-size: 1em;
+        transition: border 0.3s ease;
+    }
+
+    input:focus, textarea:focus {
+        border: 1px solid blue;
+    }
+
+    textarea {
+        resize: vertical;
+        height: 120px;
+    }
+
+    button {
+        margin-top: 15px;
+        background: blue;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 8px;
+        font-size: 1em;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    button:hover {
+        background: darkblue;
+    }
+
+    /* Footer */
+    footer {
+        background-color: blue;
+        color: white;
+        text-align: center;
+        padding: 15px 0;
+        font-size: 1em;
+        position: relative;
+        bottom: 0;
+        width: 100%;
+        z-index: 2;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        header {
+            justify-content: center;
+        }
+        .contact-info, form {
+            width: 95%;
+            padding: 20px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="index.html">← Back to Home</a>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Contact Info -->
+        <div class="contact-info">
+            <h2>Contact Information</h2>
+            <p>Phone: +254795796020</p>
+            <p>Email: ocholamarcel44@gmail.com</p>
+            <p>Postal Address: P.O. Box  6 - 60100, Embu, Kenya</p>
+        </div>
+
+        <!-- Contact Form -->
+        <form id="contactForm">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter your full name" required>
+
+            <label for="message">Inquiry</label>
+            <textarea id="message" placeholder="Type your inquiry here..." required></textarea>
+
+            <button type="submit">Submit via WhatsApp</button>
+        </form>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        &copy; <span id="year"></span> All Rights Reserved | MarcelShokah
+    </footer>
+
+<script>
+    // Auto-update year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // WhatsApp redirect logic
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const message = document.getElementById('message').value.trim();
+        const phoneNumber = "254795796020"; 
+        const encodedMessage = encodeURIComponent(
+            `Hello Marcel, my name is ${name}. ${message}`
+        );
+        const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+        window.open(whatsappURL, '_blank');
+    });
+
+    // Create animated bubbles
+    const mainSection = document.querySelector('main');
+    for(let i = 0; i < 20; i++) {
+        const bubble = document.createElement('span');
+        bubble.classList.add('bubble');
+        const size = Math.random() * 60 + 20;
+        bubble.style.width = size + 'px';
+        bubble.style.height = size + 'px';
+        bubble.style.left = Math.random() * window.innerWidth + 'px';
+        bubble.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        mainSection.appendChild(bubble);
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marcel</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    body {
+        background-color: #f2f2f2;
+        overflow-x: hidden;
+    }
+
+    /* Navigation Bar */
+    nav {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(0,0,0,0.6);
+        position: fixed;
+        top: 0;
+        left: 0;
+        padding: 15px 30px;
+        z-index: 1000;
+    }
+
+    /* Menu icon now on top-left */
+    .menu-icon {
+        display: block;
+        font-size: 28px;
+        color: white;
+        cursor: pointer;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: row;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .nav-links.show {
+        display: flex;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        background: rgba(0,0,0,0.9);
+        width: 100%;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 0;
+    }
+
+    .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+        color: yellow;
+    }
+
+    /* Hero Section */
+    .hero {
+        height: 100vh;
+        background: url('back.jpg') no-repeat center center/cover;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        text-align: center;
+        padding-top: 100px;
+        position: relative;
+    }
+
+    /* Hero Image — smaller and top-right */
+    .hero img {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid white;
+        position: absolute;
+        top: 80px; /* below navbar */
+        right: 40px;
+    }
+
+    /* Center Info */
+    .hero-content {
+        background: rgba(0, 0, 0, 0.6);
+        padding: 25px 35px;
+        border-radius: 12px;
+        backdrop-filter: blur(4px);
+        max-width: 600px;
+        text-align: center;
+    }
+
+    .hero-content h2 {
+        font-size: 2em;
+        color: #ffdf00;
+        margin-bottom: 10px;
+    }
+
+    .hero-content p {
+        font-size: 1.1em;
+        line-height: 1.5;
+    }
+
+    /* Services Section */
+    .services {
+        position: relative;
+        background: #141158;
+        padding: 80px 20px;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .services h2 {
+        font-size: 2em;
+        margin-bottom: 40px;
+        color: white;
+    }
+
+    .service-items {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .service {
+        background: #807f0f;
+        border-radius: 15px;
+        padding: 20px;
+        width: 250px;
+        color: white;
+        transition: transform 0.3s ease;
+    }
+
+    .service:hover {
+        transform: translateY(-10px);
+    }
+
+    /* Bubbles Animation */
+    .bubble {
+        position: absolute;
+        bottom: -50px;
+        background: rgba(0, 123, 255, 0.2);
+        border-radius: 50%;
+        animation: rise 10s infinite ease-in;
+    }
+
+    @keyframes rise {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-800px) scale(1.5); opacity: 0; }
+    }
+
+    /* Footer */
+    footer {
+        background-color: blue;
+        color: white;
+        text-align: center;
+        padding: 15px 0;
+        font-size: 1em;
+    }
+
+    /* Responsive Design */
+    @media (min-width: 769px) {
+        .menu-icon {
+            display: none;
+        }
+
+        .nav-links {
+            display: flex !important;
+        }
+
+        .nav-links.show {
+            display: flex;
+            flex-direction: row;
+            position: static;
+            background: transparent;
+            padding: 0;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hero img {
+            width: 80px;
+            height: 80px;
+            right: 20px;
+            top: 90px;
+        }
+
+        .hero-content {
+            padding: 20px;
+            width: 90%;
+        }
+
+        .service-items {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="menu-icon" onclick="toggleMenu()">☰</div>
+        <div class="nav-links">
+            <a href="about.html">About Me</a>
+            <a href="#services">Services</a>
+            <a href="projects.html">My Projects</a>
+            <a href="contact.html">Contact Me</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <img src="marcel.jpg" alt="My Photo">
+        <div class="hero-content">
+            <h2>Welcome to My Portfolio</h2>
+            <p>
+            Through innovation and collaboration, I turn ideas into impactful solutions — 
+            shaping progress, inspiring growth, and creating a smarter future for everyone.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2>My Services</h2>
+        <div class="service-items">
+            <div class="service">Data Analysis</div>
+            <div class="service">Data Visualization</div>
+            <div class="service">Web Development</div>
+            <div class="service">Graphic Design</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        &copy; <span id="year"></span> All Rights Reserved
+    </footer>
+
+<script>
+    // Auto-update footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Toggle Menu for Mobile
+    function toggleMenu() {
+        document.querySelector(".nav-links").classList.toggle("show");
+    }
+
+    // Generate animated bubbles
+    const serviceSection = document.querySelector('.services');
+    for(let i = 0; i < 20; i++) {
+        const bubble = document.createElement('span');
+        bubble.classList.add('bubble');
+        const size = Math.random() * 60 + 20;
+        bubble.style.width = size + 'px';
+        bubble.style.height = size + 'px';
+        bubble.style.left = Math.random() * window.innerWidth + 'px';
+        bubble.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        serviceSection.appendChild(bubble);
+    }
+</script>
+
+</body>
+</html>
